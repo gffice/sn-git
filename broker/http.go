@@ -65,12 +65,19 @@ func metricsHandler(metricsFilename string, w http.ResponseWriter, r *http.Reque
 		http.NotFound(w, r)
 		return
 	}
+
 	metricsFile, err := os.OpenFile(metricsFilename, os.O_RDONLY, 0644)
 	if err != nil {
 		log.Println("Error opening metrics file for reading")
 		http.NotFound(w, r)
 		return
 	}
+	defer func() {
+		err := metricsFile.Close()
+		if err != nil {
+			log.Printf("Error closing metrics file: %v", err)
+		}
+	}()
 
 	if _, err := io.Copy(w, metricsFile); err != nil {
 		log.Printf("copying metricsFile returned error: %v", err)
