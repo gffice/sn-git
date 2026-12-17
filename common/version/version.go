@@ -6,7 +6,7 @@ import (
 )
 
 var version = func() string {
-	ver := "2.15.4"
+	ver := "2.15.5"
 	if info, ok := debug.ReadBuildInfo(); ok {
 		var revision string
 		var modified string
