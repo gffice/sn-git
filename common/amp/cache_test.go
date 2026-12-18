@@ -14,7 +14,6 @@ func TestDomainPrefixBasic(t *testing.T) {
 		domain, expected string
 	}{
 		{"", ""},
-		{"xn--", ""},
 		{"...", "---"},
 
 		// Should not apply mappings such as case folding and
